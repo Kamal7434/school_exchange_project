@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Inscription - SchoolExchange{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-visual">
+            <img src="{% static 'images/3d8401c6-eff9-4178-a803-d6e6d39a2067.jpeg' %}" alt="Échange de matériel">
+    </div>
+    <div class="auth-form">
+        <div class="auth-card">
+            <h2>Créer un compte</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <!-- champs affichés manuellement -->
+                <div class="form-group">
+                    <label for="id_username">Nom d’utilisateur</label>
+                    <input type="text" name="username" id="id_username" class="form-control" required>
+                    {{ form.username.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_first_name">Prénom</label>
+                    <input type="text" name="first_name" id="id_first_name" class="form-control" required>
+                    {{ form.first_name.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_last_name">Nom</label>
+                    <input type="text" name="last_name" id="id_last_name" class="form-control" required>
+                    {{ form.last_name.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_email">Email</label>
+                    <input type="email" name="email" id="id_email" class="form-control" required>
+                    {{ form.email.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_phone_number">Téléphone</label>
+                    <input type="text" name="phone_number" id="id_phone_number" class="form-control">
+                    {{ form.phone_number.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_faculty">Faculté / Département</label>
+                    <input type="text" name="faculty" id="id_faculty" class="form-control">
+                    {{ form.faculty.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_password1">Mot de passe</label>
+                    <input type="password" name="password1" id="id_password1" class="form-control" required>
+                    {{ form.password1.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_password2">Confirmation</label>
+                    <input type="password" name="password2" id="id_password2" class="form-control" required>
+                    {{ form.password2.errors }}
+                </div>
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top:0.5rem;">S’inscrire</button>
+            </form>
+            <div class="auth-links">
+                Déjà un compte ? <a href="{% url 'login' %}">Connectez-vous</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

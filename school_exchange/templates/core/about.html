@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}À propos - SchoolExchange{% endblock %}
+{% block content %}
+<div class="container section">
+    <h1 class="page-title">À propos de SchoolExchange</h1>
+    <div class="about-section">
+        <p style="max-width:700px; color:var(--text-secondary);">Notre mission est de faciliter l’accès au matériel scolaire entre étudiants tout en réduisant le gaspillage. La plateforme a été pensée par des étudiants, pour les étudiants.</p>
+    </div>
+    <div class="about-section">
+        <h2 style="font-size:1.4rem; margin-bottom:1rem;">Nos valeurs</h2>
+        <div class="mission-grid">
+            <div class="mission-card">
+                <div style="font-size:2rem;">🤲</div>
+                <h3>Solidarité</h3>
+                <p>Entraide entre étudiants.</p>
+            </div>
+            <div class="mission-card">
+                <div style="font-size:2rem;">💸</div>
+                <h3>Économie</h3>
+                <p>Réduction des coûts.</p>
+            </div>
+            <div class="mission-card">
+                <div style="font-size:2rem;">🌱</div>
+                <h3>Durabilité</h3>
+                <p>Réemploi du matériel.</p>
+            </div>
+        </div>
+    </div>
+    <div class="about-section">
+        <h2 style="font-size:1.4rem; margin-bottom:1.5rem;">Historique</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h4>Janvier 2026</h4>
+                <p>Idée du projet par un groupe d’étudiants.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Mars 2026</h4>
+                <p>Développement et tests.</p>
+            </div>
+            <div class="timeline-item">
+                <h4>Mai 2026</h4>
+                <p>Lancement officiel.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+/* static/css/pages/auth.css */
+
+.auth-page {
+  display: flex;
+  min-height: calc(100vh - 56px);
+}
+
+.auth-visual {
+  flex: 1;
+  background: var(--bg-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.auth-visual img {
+  max-width: 80%;
+}
+
+.auth-form {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+}
+
+.auth-card h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+  margin-left: 120px;
+}
+
+.auth-card form
+{
+    margin-top: 20px;
+}
+
+.auth-card form .form-group label
+{
+    font-size: 18px;
+    margin-left: 10px;
+}
+
+.auth-card form .form-group input
+{
+    padding: 15px 25px;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+.auth-card form button
+{
+    font-size: 20px;
+    width: 180px;
+    border-radius: 15px;
+}
+
+.auth-links {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.auth-links a {
+  color: var(--accent);
+  font-weight: 500;
+}

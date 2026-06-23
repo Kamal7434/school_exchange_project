@@ -1,0 +1,134 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}SchoolExchange{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/variables.css' %}">
+    <link rel="stylesheet" href="{% static 'css/layout.css' %}">
+    <link rel="stylesheet" href="{% static 'css/components.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/auth.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/materials.css' %}">
+    <link rel="stylesheet" href="{% static 'css/pages/about.css' %}">
+    <style>
+        /* style pour le bouton de fermeture des alertes (discrètement intégré) */
+        .alert-close {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+            color: inherit;
+            opacity: 0.7;
+            line-height: 1;
+        }
+        .alert-close:hover {
+            opacity: 1;
+        }
+        .alert {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{% url 'home' %}" class="logo">SchoolExchange</a>
+            <ul class="nav-links">
+                <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>Accueil</a></li>
+                <li><a href="{% url 'material_list' %}">Explorer</a></li>
+                <li><a href="{% url 'about' %}">À propos</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                {% endif %}
+            </ul>
+            <div class="nav-right">
+                {% if user.is_authenticated %}
+                    <div class="user-menu">
+                        <img src="{{ user.profile_picture.url }}" alt="Avatar" class="user-avatar">
+                        <span>{{ user.get_full_name }}</span>
+                        <div class="user-dropdown">
+                            <a href="{% url 'profile' %}">Profil</a>
+                            <a href="{% url 'material_add' %}">Publier</a>
+                            <form method="post" action="{% url 'logout' %}">
+                                {% csrf_token %}
+                                <button type="submit">Déconnexion</button>
+                            </form>
+                        </div>
+                    </div>
+                {% else %}
+                    <a href="{% url 'login' %}" class="btn btn-secondary btn-sm">Connexion</a>
+                    <a href="{% url 'register' %}" class="btn btn-primary btn-sm">Inscription</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    {% if messages %}
+        <div class="container" id="messages-container" style="margin-top:1rem;">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}" data-auto-hide="true">
+                    <span>{{ message }}</span>
+                    <button type="button" class="alert-close" onclick="this.parentElement.remove()">×</button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>SchoolExchange</h4>
+                <p style="font-size:0.85rem;">Plateforme d’échange de matériel scolaire entre étudiants.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navigation</h4>
+                <a href="{% url 'material_list' %}">Annonces</a>
+                <a href="{% url 'about' %}">À propos</a>
+            </div>
+            <div class="footer-col">
+                <h4>Légal</h4>
+                <a href="#">Conditions</a>
+                <a href="#">Confidentialité</a>
+            </div>
+            <div class="footer-col">
+                <h4>Newsletter</h4>
+                <form class="newsletter-form">
+                    <input type="email" placeholder="votre@email.com" class="form-control" style="margin-bottom:0.5rem;">
+                    <button type="submit" class="btn btn-primary btn-sm">S’inscrire</button>
+                </form>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 SchoolExchange – Projet universitaire</p>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            const alerts = document.querySelectorAll('.alert[data-auto-hide="true"]');
+            alerts.forEach(function(alert) {
+                // Disparition automatique après 5 secondes
+                setTimeout(function() {
+                    if (alert && alert.parentNode) {
+                        alert.style.transition = 'opacity 0.3s ease';
+                        alert.style.opacity = '0';
+                        setTimeout(function() {
+                            alert.remove();
+                        }, 300);
+                    }
+                }, 5000);
+            });
+        })();
+    </script>
+</body>
+</html>

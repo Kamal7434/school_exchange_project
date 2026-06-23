@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Matériels - SchoolExchange{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;">
+    <div class="material-list-header">
+        <h1 class="page-title" style="margin-bottom:0;">Matériels disponibles</h1>
+        <form method="get" class="search-box">
+            <input type="text" name="q" placeholder="Rechercher..." value="{{ request.GET.q }}">
+            <select name="categorie">
+                <option value="">Toutes catégories</option>
+                {% for cat in categories %}
+                    <option value="{{ cat.slug }}" {% if request.GET.categorie == cat.slug %}selected{% endif %}>{{ cat.name }}</option>
+                {% endfor %}
+            </select>
+            <button type="submit" class="btn btn-primary btn-sm">Filtrer</button>
+        </form>
+    </div>
+
+    <div class="material-grid">
+        {% for material in materials %}
+            <div class="material-card">
+                <img src="{{ material.image.url }}" alt="{{ material.title }}">
+                <div class="material-info">
+                    <h3>{{ material.title }}</h3>
+                    <div class="meta-badges">
+                        <span class="badge">{{ material.category.name }}</span>
+                        <span class="badge badge-success">{{ material.get_condition_display }}</span>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.5rem;">
+                        <img src="{{ material.owner.profile_picture.url }}" alt="" style="width:20px;height:20px;border-radius:50%;">
+                        <span style="font-size:0.8rem;">{{ material.owner.get_full_name }}</span>
+                    </div>
+                    <a href="{% url 'material_detail' material.pk %}" class="btn btn-secondary btn-sm" style="margin-top:0.8rem;">Détails</a>
+                </div>
+            </div>
+        {% empty %}
+            <p>Aucun matériel trouvé.</p>
+        {% endfor %}
+    </div>
+
+    {% if is_paginated %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}{% if request.GET.categorie %}&categorie={{ request.GET.categorie }}{% endif %}">← Précédent</a>
+        {% endif %}
+        <span>Page {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}{% if request.GET.categorie %}&categorie={{ request.GET.categorie }}{% endif %}">Suivant →</a>
+        {% endif %}
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

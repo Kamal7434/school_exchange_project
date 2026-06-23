@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Échange accepté - SchoolExchange{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <!-- Sidebar identique aux autres pages -->
+        <div class="sidebar-header">
+            <img src="{% if user.profile_picture and user.profile_picture.url %}{{ user.profile_picture.url }}{% else %}{% static 'images/default-profile.png' %}{% endif %}" alt="" class="sidebar-avatar">
+            <div class="sidebar-name">{{ user.get_full_name }}</div>
+            <div class="sidebar-email">{{ user.email }}</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+            <a href="{% url 'material_add' %}">➕ Publier</a>
+            <a href="{% url 'my_materials' %}">📋 Mes matériels</a>
+           <a href="{% url 'exchange_list' %}">
+                🔄 Mes échanges
+                {% if pending_exchanges_count %}
+                    <span class="badge-notification badge-pending">{{ pending_exchanges_count }}</span>
+                {% endif %}
+                {% if updated_exchanges_count %}
+                    <span class="badge-notification badge-updated">{{ updated_exchanges_count }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'profile' %}">👤 Profil</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <div class="card" style="max-width:600px; text-align:center;">
+            <h2 class="page-title" style="color:var(--success);">✅ Échange accepté !</h2>
+            <p style="margin:1rem 0;">Vous avez accepté l'échange avec <strong>{{ exchange.requester.get_full_name }}</strong> pour le matériel <strong>{{ exchange.material.title }}</strong>.</p>
+
+            <div style="background:#F4F9F0; border:1px solid var(--success); border-radius:8px; padding:1.5rem; margin:1.5rem 0;">
+                <h3>📞 Contacter {{ exchange.requester.first_name }}</h3>
+                {% if exchange.requester.phone_number %}
+                    <p style="font-size:1.2rem; margin:1rem 0;">Téléphone : <strong>{{ exchange.requester.phone_number }}</strong></p>
+                    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+                        <a href="https://wa.me/{{ exchange.requester.phone_number|cut:'+'|cut:' '|cut:'-' }}" target="_blank" class="btn btn-primary" style="background:#25D366; border-color:#25D366;">
+                            💬 WhatsApp
+                        </a>
+                        <a href="tel:{{ exchange.requester.phone_number }}" class="btn btn-primary">
+                            📞 Appeler
+                        </a>
+                    </div>
+                {% else %}
+                    <p style="margin:1rem 0;">Aucun numéro de téléphone renseigné.</p>
+                {% endif %}
+
+                {% if exchange.requester.email %}
+                    <p style="margin-top:1rem;">Email : <strong>{{ exchange.requester.email }}</strong></p>
+                    <a href="mailto:{{ exchange.requester.email }}" class="btn btn-secondary" style="margin-top:0.5rem;">📧 Envoyer un email</a>
+                {% endif %}
+            </div>
+
+            <a href="{% url 'exchange_list' %}" class="btn btn-secondary">Retour aux échanges</a>
+        </div>
+    </main>
+</div>
+{% endblock %} 

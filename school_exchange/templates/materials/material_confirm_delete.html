@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block title %}Supprimer {{ material.title }} - SchoolExchange{% endblock %}
+{% block content %}
+<div class="container" style="max-width:500px; margin:3rem auto;">
+    <div class="card" style="text-align:center;">
+        <h2 style="color:var(--danger);">Supprimer le matériel</h2>
+        <p style="margin:1.2rem 0;">Êtes-vous sûr de vouloir supprimer <strong>"{{ object.title }}"</strong> ?</p>
+        <form method="post">
+            {% csrf_token %}
+            <div style="display:flex; gap:0.8rem; justify-content:center;">
+                <a href="{% url 'material_detail' object.pk %}" class="btn btn-secondary">Annuler</a>
+                <button type="submit" class="btn btn-danger">Supprimer</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Mes matériels - SchoolExchange{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <!-- Sidebar inchangée -->
+        <div class="sidebar-header">
+            <img src="{% if user.profile_picture and user.profile_picture.url %}{{ user.profile_picture.url }}{% else %}{% static 'images/default-profile.png' %}{% endif %}" alt="" class="sidebar-avatar">
+            <div class="sidebar-name">{{ user.get_full_name }}</div>
+            <div class="sidebar-email">{{ user.email }}</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+            <a href="{% url 'material_add' %}">➕ Publier</a>
+            <a href="{% url 'my_materials' %}" class="active">📋 Mes matériels</a>
+            <a href="{% url 'exchange_list' %}">
+                🔄 Mes échanges
+                {% if pending_exchanges_count %}
+                    <span class="badge-notification badge-pending">{{ pending_exchanges_count }}</span>
+                {% endif %}
+                {% if updated_exchanges_count %}
+                    <span class="badge-notification badge-updated">{{ updated_exchanges_count }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'profile' %}">👤 Profil</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <h1 class="page-title">Mes matériels</h1>
+
+        <!-- Barre de recherche ajoutée -->
+        <form method="get" class="search-box" style="margin-bottom:1.5rem;">
+            <input type="text" name="q" placeholder="Rechercher dans mes annonces..." value="{{ request.GET.q }}" class="search-input">
+            <button type="submit" class="btn btn-primary btn-sm">Rechercher</button>
+            {% if request.GET.q %}
+                <a href="{% url 'my_materials' %}" class="btn btn-secondary btn-sm">Réinitialiser</a>
+            {% endif %}
+        </form>
+
+        <div class="material-grid">
+            {% for material in materials %}
+                <div class="material-card">
+                    <img src="{{ material.image.url }}" alt="{{ material.title }}">
+                    <div class="material-info">
+                        <h3>{{ material.title }}</h3>
+                        <div class="meta-badges">
+                            <span class="badge">{{ material.category.name }}</span>
+                            <span class="badge badge-success">{{ material.get_condition_display }}</span>
+                            {% if not material.is_available %}
+                                <span class="badge badge-danger">Indisponible</span>
+                            {% endif %}
+                        </div>
+                        <a href="{% url 'material_detail' material.pk %}" class="btn btn-secondary btn-sm" style="margin-top:0.5rem;">Détails</a>
+                        {% if not material.is_available %}
+                            <form method="post" action="{% url 'material_reactivate' material.pk %}" style="display:inline; margin-left:0.5rem;">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-primary">Remettre en ligne</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+            {% empty %}
+                <p>Aucun matériel trouvé dans vos annonces.</p>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}

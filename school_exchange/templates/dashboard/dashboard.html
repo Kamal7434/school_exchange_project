@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Tableau de bord - SchoolExchange{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="
+                {% if user.profile_picture %}
+                    {{ user.profile_picture.url }}
+                {% else %}
+                    {% static 'images/1077114.png' %}
+                {% endif %}
+            " alt="" class="sidebar-avatar">
+            <div class="sidebar-name">{{ user.get_full_name }}</div>
+            <div class="sidebar-email">{{ user.email }}</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="active">🏠 Dashboard</a>
+            <a href="{% url 'material_add' %}">➕ Publier</a>
+            <a href="{% url 'my_materials' %}">📋 Mes matériels</a>
+            <a href="{% url 'exchange_list' %}">
+                🔄 Mes échanges
+                {% if pending_exchanges_count %}
+                    <span class="badge-notification badge-pending">{{ pending_exchanges_count }}</span>
+                {% endif %}
+                {% if updated_exchanges_count %}
+                    <span class="badge-notification badge-updated">{{ updated_exchanges_count }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'profile' %}">👤 Profil</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <h1 class="page-title">Bonjour, {{ user.first_name }}</h1>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">{{ my_materials }}</div>
+                <div class="stat-label">Mes annonces</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ my_exchanges }}</div>
+                <div class="stat-label">Mes échanges</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">{{ total_exchanges }}</div>
+                <div class="stat-label">Échanges</div>
+            </div>
+        </div>
+
+        <div class="activity-list">
+            <h3 style="margin-bottom:1rem;">Activité récente</h3>
+            {% for exchange in recent_activities %}
+                <div class="activity-item">
+                    <img src="
+                        {% if exchange.requester.profile_picture %}
+                            {{ exchange.requester.profile_picture.url }}
+                        {% else %}
+                            {% static 'images/1077114.png' %}
+                        {% endif %}
+                    " class="activity-avatar" alt="">
+                    <div class="activity-text">
+                        <strong>{{ exchange.requester.first_name }}</strong> a demandé <em>{{ exchange.material.title }}</em>
+                    </div>
+                    <div class="activity-time">{{ exchange.updated_at|timesince }}</div>
+                </div>
+            {% empty %}
+                <p>Aucune activité récente.</p>
+            {% endfor %}
+        </div>
+    </main>
+</div>
+{% endblock %}

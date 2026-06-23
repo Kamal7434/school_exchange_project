@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="{{ user.profile_picture.url }}" alt="Avatar" class="avatar">
+            <p class="user-name">{{ user.get_full_name }}</p>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="{% url 'dashboard' %}">🏠 Tableau de bord</a></li>
+            <li><a href="{% url 'material_list' %}">📦 Tous les matériels</a></li>
+            <li><a href="{% url 'material_add' %}">➕ Publier un matériel</a></li>
+            <li><a href="{% url 'exchange_list' %}">🔄 Mes échanges</a></li>
+            <li><a href="{% url 'profile' %}">👤 Profil</a></li>
+        </ul>
+    </aside>
+    <div class="main-content">
+        {% block dashboard_content %}{% endblock %}
+    </div>
+</div>
+{% endblock %}

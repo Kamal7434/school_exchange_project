@@ -1,0 +1,213 @@
+/* static/css/pages/home.css */
+
+/* Hero asymétrique */
+.hero {
+  padding: 6rem 0 5rem;
+  display: flex;
+  align-items: center;
+  min-height: 91vh;
+}
+
+.hero .container {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.hero-text {
+  flex: 1 1 400px;
+}
+
+.hero-text h1 {
+  font-size: 2.8rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin-top: -50px;
+}
+
+.hero-text p {
+  font-size: 1.3rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin-top: 40px;
+  line-height: 1.6;
+}
+
+.hero-text .btn-actions
+{
+  margin-top: 80px;
+}
+
+.hero-text .btn-actions a
+{
+  font-size: 20px;
+}
+
+.hero-visual {
+  flex: 1 1 250px;
+  display: flex;
+  justify-content: center;
+}
+
+.hero-visual img {
+  width: 500px;
+  height: 400px;
+}
+
+/* Stats discrètes */
+.hero-stats {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2rem;
+  color: var(--text-secondary);
+  font-size: 1.2rem;
+}
+
+.hero-stats strong {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* Section étapes */
+.steps {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.step {
+  flex: 1 1 200px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem;
+  text-align: left;
+  transition: var(--transition);
+}
+
+.step:hover {
+  border-color: var(--accent-light);
+}
+
+.step-icon {
+  font-size: 1.6rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.step h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.step p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Catégories (grille simple) */
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+}
+
+.category-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 0.6rem 1.1rem;
+  border-radius: 100px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: var(--transition);
+}
+
+.category-item:hover {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+
+/* Matériels récents */
+.material-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.material-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: var(--transition);
+}
+
+.material-card:hover {
+  border-color: var(--accent-light);
+}
+
+.material-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+}
+
+.material-card-content {
+  padding: 1rem;
+}
+
+.material-card-content h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+/* Témoignages */
+.testimonial {
+  background: var(--bg-surface);
+  border-left: 4px solid var(--accent);
+  padding: 1.5rem 2rem;
+  margin-bottom: 1.5rem;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  font-style: italic;
+}
+
+.testimonial-author {
+  font-weight: 600;
+  margin-top: 1rem;
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+/* Avantages */
+.benefits {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.benefit {
+  flex: 1 1 180px;
+  text-align: center;
+  padding: 1rem;
+}
+
+.benefit-icon {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.section_fonctionnement
+{
+  background-color: rgba(255,255,255,0.9);
+}

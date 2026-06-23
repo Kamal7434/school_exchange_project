@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Connexion - SchoolExchange{% endblock %}
+{% block content %}
+<div class="auth-page">
+    <div class="auth-visual">
+            <img src="{% static 'images/3d8401c6-eff9-4178-a803-d6e6d39a2067.jpeg' %}" alt="Échange de matériel">
+    </div>
+    <div class="auth-form">
+        <div class="auth-card">
+            <h2>Connexion</h2>
+            <form method="post" novalidate>
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="id_username">Nom d’utilisateur</label>
+                    <input type="text" name="username" id="id_username" class="form-control" placeholder="Votre nom" required>
+                    {{ form.username.errors }}
+                </div>
+                <div class="form-group">
+                    <label for="id_password">Mot de passe</label>
+                    <input type="password" name="password" id="id_password" class="form-control" placeholder="••••••••" required>
+                    {{ form.password.errors }}
+                </div>
+                {% if form.errors %}
+                    <p class="form-error">Identifiants incorrects.</p>
+                {% endif %}
+                <button type="submit" class="btn btn-primary btn-block" style="margin-top:0.5rem;">Se connecter</button>
+            </form>
+            <div class="auth-links">
+                Pas encore de compte ? <a href="{% url 'register' %}">Inscrivez-vous</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

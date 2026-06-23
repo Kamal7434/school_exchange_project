@@ -1,0 +1,108 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Échange #{{ exchange.id }} - SchoolExchange{% endblock %}
+{% block content %}
+<div class="dashboard-layout">
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <img src="
+                {% if user.profile_picture and user.profile_picture.url %}
+                    {{ user.profile_picture.url }}
+                {% else %}
+                    {% static 'images/1077114.png' %}
+                {% endif %}
+            " alt="" class="sidebar-avatar">
+            <div class="sidebar-name">{{ user.get_full_name }}</div>
+            <div class="sidebar-email">{{ user.email }}</div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}">🏠 Dashboard</a>
+            <a href="{% url 'material_add' %}">➕ Publier</a>
+            <a href="{% url 'my_materials' %}">📋 Mes matériels</a>
+            <a href="{% url 'exchange_list' %}">
+                🔄 Mes échanges
+                {% if pending_exchanges_count %}
+                    <span class="badge-notification badge-pending">{{ pending_exchanges_count }}</span>
+                {% endif %}
+                {% if updated_exchanges_count %}
+                    <span class="badge-notification badge-updated">{{ updated_exchanges_count }}</span>
+                {% endif %}
+            </a>
+            <a href="{% url 'profile' %}">👤 Profil</a>
+        </nav>
+    </aside>
+    <main class="main-content">
+        <div class="card" style="max-width:600px;">
+            <h2 class="page-title">Détail de l’échange</h2>
+            <p><strong>Matériel demandé :</strong> <a href="{% url 'material_detail' exchange.material.pk %}">{{ exchange.material.title }}</a></p>
+            <p><strong>Propriétaire :</strong> {{ exchange.owner.get_full_name }}</p>
+            <p><strong>Demandeur :</strong> {{ exchange.requester.get_full_name }}</p>
+
+            {% if exchange.offered_material %}
+                <p><strong>Matériel proposé en échange :</strong> {{ exchange.offered_material.title }}</p>
+            {% endif %}
+            {% if exchange.amount %}
+                <p><strong>Montant proposé :</strong> {{ exchange.amount }} FCFA</p>
+            {% endif %}
+
+            <p><strong>Message :</strong> {{ exchange.message|default:"Aucun message" }}</p>
+            <p><strong>Statut :</strong> <span class="badge badge-{{ exchange.status }}">{{ exchange.get_status_display }}</span></p>
+            <p><strong>Date :</strong> {{ exchange.created_at|date:"d/m/Y H:i" }}</p>
+
+            {% if exchange.status == 'accepte' %}
+                <div style="background: #F4F9F0; border: 1px solid #4D7C0F; border-radius: 8px; padding: 1rem; margin: 1.5rem 0;">
+                    <h4 style="margin-bottom:0.5rem;">📞 Contact pour l’échange</h4>
+                    {% if user == exchange.requester %}
+                        <p><strong>{{ exchange.owner.get_full_name }}</strong></p>
+                        {% if exchange.owner.email %}
+                            <p>Email : {{ exchange.owner.email }}</p>
+                        {% endif %}
+                        {% if exchange.owner.phone_number %}
+                            <p>Téléphone : {{ exchange.owner.phone_number }}</p>
+                            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+                                <a href="https://wa.me/{{ exchange.owner.phone_number|cut:'+'|cut:' '|cut:'-' }}" target="_blank" class="btn btn-primary" style="background:#25D366; border-color:#25D366;">
+                                    💬 WhatsApp
+                                </a>
+                                <a href="tel:{{ exchange.owner.phone_number }}" class="btn btn-primary">
+                                    📞 Appeler
+                                </a>
+                            </div>
+                        {% endif %}
+                    {% elif user == exchange.owner %}
+                        <p><strong>{{ exchange.requester.get_full_name }}</strong></p>
+                        {% if exchange.requester.email %}
+                            <p>Email : {{ exchange.requester.email }}</p>
+                        {% endif %}
+                        {% if exchange.requester.phone_number %}
+                            <p>Téléphone : {{ exchange.requester.phone_number }}</p>
+                            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1rem;">
+                                <a href="https://wa.me/{{ exchange.requester.phone_number|cut:'+'|cut:' '|cut:'-' }}" target="_blank" class="btn btn-primary" style="background:#25D366; border-color:#25D366;">
+                                    💬 WhatsApp
+                                </a>
+                                <a href="tel:{{ exchange.requester.phone_number }}" class="btn btn-primary">
+                                    📞 Appeler
+                                </a>
+                            </div>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            {% if user == exchange.owner and exchange.status == 'en_attente' %}
+                <div style="margin-top:1rem; display:flex; gap:0.8rem;">
+                    <form method="post" action="{% url 'exchange_update_status' exchange.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="accepte">
+                        <button type="submit" class="btn btn-primary btn-sm">Accepter</button>
+                    </form>
+                    <form method="post" action="{% url 'exchange_update_status' exchange.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="status" value="refuse">
+                        <button type="submit" class="btn btn-danger btn-sm">Refuser</button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    </main>
+</div>
+{% endblock %}

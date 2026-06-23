@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ material.title }} - SchoolExchange{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem;">
+    <div class="material-detail">
+        <div>
+            <img src="{{ material.image.url }}" alt="{{ material.title }}">
+        </div>
+        <div>
+            <h1 class="page-title" style="margin-bottom:0.5rem;">{{ material.title }}</h1>
+            <div class="meta-badges" style="margin-bottom:1rem;">
+                <span class="badge">{{ material.category.name }}</span>
+                <span class="badge badge-success">{{ material.get_condition_display }}</span>
+                {% if not material.is_available %}
+                    <span class="badge badge-danger">Indisponible</span>
+                {% endif %}
+            </div>
+            <p style="color:var(--text-secondary); margin-bottom:1.5rem;">{{ material.description }}</p>
+            <div style="display:flex; align-items:center; gap:0.8rem; background:var(--bg-muted); padding:0.8rem; border-radius:var(--radius); margin-bottom:1.5rem;">
+                <img src="{% if material.owner.profile_picture and material.owner.profile_picture.url %}{{ material.owner.profile_picture.url }}{% else %}{% static 'images/default-profile.png' %}{% endif %}" alt="" style="width:40px;height:40px;border-radius:50%;">
+                <div>
+                    <div style="font-weight:500;">{{ material.owner.get_full_name }}</div>
+                    <div style="font-size:0.8rem; color:var(--text-muted);">{{ material.owner.faculty }}</div>
+                </div>
+            </div>
+            {% if user.is_authenticated %}
+                {% if user == material.owner %}
+                    <div style="display:flex; gap:0.5rem;">
+                        <a href="{% url 'material_update' material.pk %}" class="btn btn-secondary btn-sm">Modifier</a>
+                        <a href="{% url 'material_delete' material.pk %}" class="btn btn-danger btn-sm">Supprimer</a>
+                    </div>
+                {% else %}
+                    {% if material.is_available %}
+                        <a href="{% url 'exchange_request' material.pk %}" class="btn btn-primary">Demander un échange</a>
+                    {% else %}
+                        <button class="btn btn-secondary" disabled>Matériel déjà échangé</button>
+                    {% endif %}
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary">Connectez-vous pour échanger</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

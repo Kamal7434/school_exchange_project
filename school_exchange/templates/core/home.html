@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Accueil - SchoolExchange{% endblock %}
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-text">
+            <h1>Échangez vos fournitures scolaires simplement</h1>
+            <p>Livres, calculatrices, ordinateurs… Publiez ce dont vous n’avez plus besoin et trouvez ce qu’il vous faut parmi les annonces de la communauté étudiante.</p>
+            <div class='btn-actions'>
+                <a href="{% url 'register' %}" class="btn btn-primary">Créer un compte</a>
+                <a href="{% url 'material_list' %}" class="btn btn-secondary" style="margin-left:0.8rem;">Explorer les annonces</a>
+            </div>
+            <div class="hero-stats">
+                <span><strong>{{ total_users|default:1248 }}</strong> étudiants</span>
+                <span><strong>{{ total_materials|default:367 }}</strong> annonces</span>
+                <span><strong>{{ total_exchanges|default:89 }}</strong> échanges réalisés</span>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <img src="{% static 'images/3d8401c6-eff9-4178-a803-d6e6d39a2067.jpeg' %}" alt="Échange de matériel">
+        </div>
+    </div>
+</section>
+
+<section class="section section_fonctionnement">
+    <div class="container">
+        <h2 class="page-title">Comment ça marche ?</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-icon">📸</div>
+                <h3>1. Publiez</h3>
+                <p>Prenez en photo le matériel que vous n’utilisez plus et décrivez-le.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">🤝</div>
+                <h3>2. Échangez</h3>
+                <p>Choisissez un article et envoyez une demande d’échange au propriétaire.</p>
+            </div>
+            <div class="step">
+                <div class="step-icon">📍</div>
+                <h3>3. Récupérez</h3>
+                <p>Validez l’échange et retrouvez-vous sur le campus.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="page-title">Dernières annonces</h2>
+        <div class="material-grid">
+            {% for material in latest_materials %}
+                <div class="material-card">
+                    {# Image du matériel avec fallback #}
+                    {% if material.image %}
+                        <img src="{{ material.image.url }}" alt="{{ material.title }}">
+                    {% else %}
+                        <img src="{% static 'images/default-material.png' %}" alt="{{ material.title }}">
+                    {% endif %}
+
+                    <div class="material-info">
+                        <h3>{{ material.title }}</h3>
+                        <div class="meta-badges">
+                            <span class="badge">{{ material.category.name }}</span>
+                            <span class="badge badge-success">{{ material.get_condition_display }}</span>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:0.4rem; margin-top:0.5rem;">
+                            {# Photo du propriétaire avec fallback #}
+                            {% if material.owner.profile_picture %}
+                                <img src="{{ material.owner.profile_picture.url }}" alt="" style="width:20px;height:20px;border-radius:50%;">
+                            {% else %}
+                                <img src="{% static 'images/default-profile.png' %}" alt="" style="width:20px;height:20px;border-radius:50%;">
+                            {% endif %}
+                            <span style="font-size:0.8rem;">{{ material.owner.get_full_name }}</span>
+                        </div>
+                        <a href="{% url 'material_detail' material.pk %}" class="btn btn-secondary btn-sm" style="margin-top:0.8rem;">Détails</a>
+                    </div>
+                </div>
+            {% empty %}
+                <p>Aucune annonce pour le moment.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="section section-alt">
+    <div class="container">
+        <h2 class="page-title">Ce qu’ils en disent</h2>
+        <div class="testimonial">
+            <p>« Grâce à SchoolExchange, j’ai récupéré un ordinateur pour mes cours en échange de livres que je n’utilisais plus. »</p>
+            <div class="testimonial-author">— Sarah, L2 Maths</div>
+        </div>
+        <div class="testimonial">
+            <p>« La plateforme est simple et efficace. J’ai économisé beaucoup d’argent. »</p>
+            <div class="testimonial-author">— Kévin, L3 Droit</div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <h2 class="page-title">Pourquoi utiliser SchoolExchange ?</h2>
+        <div class="benefits">
+            <div class="benefit">
+                <div class="benefit-icon">💰</div>
+                <h3>Économique</h3>
+                <p>Réduisez vos dépenses en matériel.</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">♻️</div>
+                <h3>Écologique</h3>
+                <p>Donnez une seconde vie à vos objets.</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">🔒</div>
+                <h3>Sécurisé</h3>
+                <p>Échanges entre membres vérifiés.</p>
+            </div>
+            <div class="benefit">
+                <div class="benefit-icon">⚡</div>
+                <h3>Rapide</h3>
+                <p>En quelques clics.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
